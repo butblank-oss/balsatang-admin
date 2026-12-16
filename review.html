@@ -1340,7 +1340,7 @@ document.addEventListener('change',e=>{
   if(t.matches('[data-vtpl]')&&t.value!==''){
     const id=t.closest('.card').dataset.id, it=itemById(id), d=record(it).detail||{};
     const tp=PHRASES.verdict[+t.value];
-    const vars=ENGINE.phraseVars({nutrient:d.nutrient,ingr:d.ingr,price:merged(it).proposed.price});
+    const vars=ENGINE.phraseVars({nutrient:d.nutrient,ingr:d.ingr,price:merged(it).proposed.price,funcIngr:d.funcIngr});
     (ownVerdict(id)[tp.kind]??=[]).push({icon:tp.icon,category:tp.id,
       title:ENGINE.fillPhrase(tp.title,vars),body:ENGINE.fillPhrase(tp.body,vars)});
     consChanged(id,true);
@@ -1364,7 +1364,7 @@ document.addEventListener('click',e=>{
     else{
       const it=itemById(id), d=record(it).detail||{};
       const tpl=PHRASES.concerns[c]?.[key==='fit'?'fit':'caution']??'';
-      list.push({concernType:c,label:ENGINE.fillPhrase(tpl,ENGINE.phraseVars({nutrient:d.nutrient,ingr:d.ingr,price:merged(it).proposed.price}))});
+      list.push({concernType:c,label:ENGINE.fillPhrase(tpl,ENGINE.phraseVars({nutrient:d.nutrient,ingr:d.ingr,price:merged(it).proposed.price,funcIngr:d.funcIngr}))});
     }
     consChanged(id,true);
   }

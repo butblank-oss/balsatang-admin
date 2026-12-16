@@ -796,7 +796,7 @@ function bindFit(f) {
       else {
         const tpl = PHRASES.concerns[c]?.[key === 'fit' ? 'fit' : 'caution'] ?? '';
         list.push({ concernType: c, label: ENGINE.fillPhrase(tpl, ENGINE.phraseVars({
-          nutrient: d.nutrient, ingr: d.ingr, price: f.price
+          nutrient: d.nutrient, ingr: d.ingr, price: f.price, funcIngr: d.funcIngr
         })) });
       }
       f.concerns = [...new Set(d.fit.map(x => x.concernType))].sort();
@@ -814,7 +814,7 @@ function bindFit(f) {
 /* ── 템플릿에서 판정 카드 고르기 ── */
 function openTemplatePicker(f) {
   const d = detailOf(f);
-  const vars = ENGINE.phraseVars({ nutrient: d.nutrient, ingr: d.ingr, price: f.price });
+  const vars = ENGINE.phraseVars({ nutrient: d.nutrient, ingr: d.ingr, price: f.price, funcIngr: d.funcIngr });
   const KIND = { pos: '좋은 점', cau: '주의할 점', dan: '위험' };
   const html = PHRASES.verdict.map((t, i) => `
     <button data-tpl="${i}" style="display:block;width:100%;text-align:left;padding:10px 12px;
